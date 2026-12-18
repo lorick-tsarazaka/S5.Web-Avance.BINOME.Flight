@@ -13,7 +13,7 @@
 | 3 | 12h27 | Assistant Copilot SDK | Ajouter le calcul du coefficient de saison R5 par date de nuit | Gardée | Ajout de `Saison::coefficient`, avec validation via `Dates::lire`. Aucun commit, conformément à la consigne. | 13 bornes de saison et une date impossible vérifiées par script PHP ponctuel | 61f156a |
 | 4 | 13h24 | Assistant Copilot SDK | Ajouter le calcul du prix d'une nuit selon R6 | Gardée | Création de `Tarification::prixNuit` ; calcul entier des coefficients et arrondi avec `intdiv`. Aucun commit. | Prix de jeudi, vendredi, samedi, dimanche, haute saison et cas 0,5 Ar vérifiés par script PHP ponctuel | 61f156a |
 | 5 | 13h35 | Assistant Copilot SDK | Ajouter le minimum de nuits de R7 selon les nuits du séjour | Gardée | Création de `ReglesSejour::nuitsMinimales` et contrôle dans `/devis` après validations de niveau 1, avec refus R2 et R7 cumulables. Aucun commit. | 8 périodes festives/saisonnières et une date invalide vérifiées par script PHP ponctuel ; lint réussi | 5cc2740 |
-| 6 | 14h40 | Assistant Copilot SDK | Implémenter le calcul de pénalité R13 | Gardée | Création de `CalculAnnulation::calculer`, avec seuils de base, arrondi entier, remboursement et reste dû. Aucun commit. | 8 seuils et 5 cas de montant/arrondi/entrée invalide vérifiés par script PHP ponctuel |  |
+| 6 | 14h40 | Assistant Copilot SDK | Implémenter le calcul de pénalité R13 | Gardée | Création de `CalculAnnulation::calculer`, avec seuils de base, arrondi entier, remboursement et reste dû. Aucun commit. | 8 seuils et 5 cas de montant/arrondi/entrée invalide vérifiés par script PHP ponctuel | 856e751 |
 
 ## Bilan personnel
 

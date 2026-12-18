@@ -96,7 +96,7 @@ En haute saison, les seuils en jours sont doublés; seule la nuit d'arrivée dé
 
 ## Réponses aux questions
 
-1. Deux séjours [arrivée, départ) se chevauchent si `arrivée1 < départ2` et `départ1 > arrivée2`. Ces deux comparaisons permettent une arrivée le jour du départ précédent.
+1. Deux séjours (arrivée, départ) se chevauchent si `arrivée1 < départ2` et `départ1 > arrivée2`. Ces deux comparaisons permettent une arrivée le jour du départ précédent.
 2. Comme dans un hôtel, un client peut libérer le bungalow le matin et le suivant arriver le même jour : ils ne partagent aucune nuit.
 3. Dans l'exemple C, la remise de fidélité est applicable mais de 8 %, moins que la remise de longue durée de 10 % : R10 retient seulement la plus forte. Dans l'exemple E, la fidélité est non applicable selon R9 parce qu'une nuit est de haute saison; le séjour de cinq nuits n'atteint pas non plus le seuil de remise de durée.
 4. La taxe est limitée aux sept premières nuits : `2 adultes × 7 nuits × 2 000 Ar = 28 000 Ar`.
