@@ -8,20 +8,12 @@ use PDO;
 /** Vérifie les conflits de réservation et de fermeture pour un bungalow. */
 final class Disponibilite
 {
-    public function __construct(private PDO $db)
-    {
-    }
-
+    public function __construct(private PDO $db){}
     /**
      * Les séjours sont des intervalles [arrivée, départ) : un départ le jour
      * d'une nouvelle arrivée ne constitue donc pas un conflit.
      */
-    public function estDisponible(
-        int $idBungalow,
-        string $arrivee,
-        string $depart,
-        ?int $reservationAIgnorer = null
-    ): bool {
+    public function estDisponible(int $idBungalow,string $arrivee,string $depart,?int $reservationAIgnorer = null): bool {
         $sql = <<<'SQL'
             SELECT COUNT(*)
             FROM (

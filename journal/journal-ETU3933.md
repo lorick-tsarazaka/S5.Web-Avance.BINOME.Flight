@@ -8,13 +8,13 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 11h14 | 1 | Disponibilité avec réservations confirmées et fermetures (R2) |  | Cas limites de chevauchement, fermeture et réservation ignorée | Une requête SQL paramétrée compte les conflits |
+| 1 | 18/12 11h14 | 1 | Disponibilité avec réservations confirmées et fermetures (R2) | `43b1493`(Ajout du contrôle de disponibilité des bungalows) | Cas limites de chevauchement, fermeture et réservation ignorée | Une requête SQL paramétrée compte les conflits |
 
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `91d2e6c` | Le contrôle de date mélange lecture et règle métier : séparer | `2a6b9c0` |
+| 1 |  |  |  |
 
 ## Étiquettes de fin de niveau posées par moi
 
