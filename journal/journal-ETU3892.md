@@ -9,6 +9,7 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 12h00 | 1 | Validation des dates, de la capacité et des limites (R1, R3, R4) | ca7baa7 | 11 vérifications PHP ponctuelles |  |
+| 2 | 18/12 12h27 | 2 | Coefficient saisonnier par nuit (R5) |  | 13 bornes de saison et date invalide |  |
 
 ## Relectures croisées
 

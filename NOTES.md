@@ -8,7 +8,7 @@
 | Niveau | Personne A | Personne B |
 |---|---|---|
 | 1 | Validation de la demande (R1, R3, R4) | Disponibilité (R2) |
-| 2 | | |
+| 2 | Saisons, week-end, séjour minimal (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
 | 3 | | |
 
 ## Architecture choisie
@@ -16,6 +16,8 @@
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 `ReglesDemande` vérifie les dates (R1), la durée maximale et la présence d'un adulte (R4), ainsi que la capacité (R3). La route `POST /devis` affiche les refus de ces règles.
+
+`Saison` renvoie le coefficient (100, 120 ou 150) pour la date de chaque nuit (R5).
 
 ## Cas limites repérés (au moins 5)
 
@@ -29,6 +31,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 6 | R3 | 2 adultes et 4 enfants dans un bungalow de 4 places | Acceptée : 4 enfants occupent 2 places | Vérification PHP ponctuelle |
 | 7 | R4 | Séjour de 31 nuits | Refus : maximum 30 nuits | Vérification PHP ponctuelle |
 | 8 | R4 | Aucun adulte | Refus : au moins un adulte est requis | Vérification PHP ponctuelle |
+| 9 | R5 | Nuits du 5 et du 6 janvier | Haute saison puis basse saison | Vérification PHP ponctuelle |
+| 10 | R5 | Nuits du 14 et du 15 juillet | Moyenne saison puis haute saison | Vérification PHP ponctuelle |
+| 11 | R5 | Nuits du 15 et du 16 septembre | Haute saison puis moyenne saison | Vérification PHP ponctuelle |
+| 12 | R5 | Nuits du 14 et du 15 décembre | Basse saison puis haute saison | Vérification PHP ponctuelle |
 
 ## Table de décision de l'annulation
 
