@@ -8,7 +8,7 @@
 | Niveau | Personne A | Personne B |
 |---|---|---|
 | 1 | Validation de la demande (R1, R3, R4) | Disponibilité (R2) |
-| 2 | Saisons, week-end et séjour minimal (R5 à R7) | Remises, taxe et acompte (R8 à R12) |
+| 2 | Saisons, week-end, séjour minimal (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
 | 3 | | |
 
 ## Architecture choisie
@@ -22,6 +22,12 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 `TaxeSejour` calcule 2 000 Ar par adulte et par nuit, plafonnée aux sept premières nuits, indépendamment des remises (R11).
 `Acompte` calcule 30 % du net, arrondi au millier supérieur, ou le net entier si l'arrivée est à moins de sept jours (R12).
 
+`Saison` renvoie le coefficient (100, 120 ou 150) pour la date de chaque nuit (R5).
+
+`Tarification` calcule le prix d'une nuit en multipliant le prix de base par les coefficients de saison et de week-end, puis arrondit à l'ariary (R6).
+
+`ReglesSejour` détermine le nombre minimal de nuits à partir des nuits réellement incluses dans le séjour (R7).
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
@@ -34,27 +40,38 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 6 | R3 | 2 adultes et 4 enfants dans un bungalow de 4 places | Acceptée : 4 enfants occupent 2 places | Vérification PHP ponctuelle |
 | 7 | R4 | Séjour de 31 nuits | Refus : maximum 30 nuits | Vérification PHP ponctuelle |
 | 8 | R4 | Aucun adulte | Refus : au moins un adulte est requis | Vérification PHP ponctuelle |
-| 9 | R2 | Arrivée le jour du départ d'une réservation | Disponible : aucune nuit commune | Vérification SQLite en mémoire |
-| 10 | R2 | Une nuit commune avec une réservation confirmée | Indisponible | Vérification SQLite en mémoire |
-| 11 | R2 | Réservation annulée qui chevauche la demande | Elle ne bloque pas | Vérification SQLite en mémoire |
-| 12 | R2 | Chevauchement avec une fermeture, puis arrivée le jour de la réouverture | Refus pendant la fermeture, disponibilité à la borne de réouverture | Vérification SQLite en mémoire |
-| 13 | R8 | Séjour de 6 nuits | Aucune remise de durée | Vérification des taux aux seuils |
-| 14 | R8 | Séjour de 7 ou 13 nuits | Remise de 10 % | Vérification des taux aux seuils |
-| 15 | R8 | Séjour de 14 nuits ou plus | Remise de 15 % | Vérification des taux aux seuils |
-| 16 | R9 | Un seul séjour terminé, puis exactement deux | 0 %, puis 5 % de fidélité | Vérification SQLite en mémoire |
-| 17 | R9 | Cinq séjours terminés pour un courriel avec casse différente et espaces autour | 8 %; la casse et les espaces extérieurs sont ignorés | Vérification SQLite en mémoire |
-| 18 | R9 | Séjour confirmé dont le départ est après la date du jour, ou séjour terminé annulé | Aucun ne compte parmi les séjours terminés | Vérification SQLite en mémoire |
-| 19 | R9 | Au moins cinq séjours terminés mais une nuit du nouveau séjour est en haute saison | Aucune remise de fidélité | Vérification SQLite en mémoire |
-| 20 | R10 | Les taux de durée et de fidélité sont égaux et non nuls | La remise de longue durée est retenue | Vérification PHP ponctuelle |
-| 21 | R10 | La remise de fidélité est supérieure à celle de durée | Seule la fidélité est retenue | Vérification PHP ponctuelle |
-| 22 | R10 | Un montant de remise comporte exactement 50 centimes d'ariary | Arrondi à l'ariary supérieur, sans nombres à virgule | Vérification PHP ponctuelle |
-| 23 | R11 | Deux adultes pour 3 nuits | Taxe de 12 000 Ar | Vérification PHP ponctuelle |
-| 24 | R11 | Deux adultes pour 14 nuits | Taxe plafonnée à 28 000 Ar, sur 7 nuits | Vérification PHP ponctuelle |
-| 25 | R11 | Nombre d'enfants différent | Aucun effet : le calcul prend seulement les adultes | Vérification de la signature et du calcul |
-| 26 | R12 | Arrivée dans 6 jours | Acompte égal au net | Vérification PHP ponctuelle |
-| 27 | R12 | Arrivée dans exactement 7 jours | Acompte normal : 30 % du net, arrondi au millier supérieur | Vérification PHP ponctuelle |
-| 28 | R12 | Net inférieur au montant arrondi de l'acompte | Acompte plafonné au net | Vérification PHP ponctuelle |
-| 29 | R12 | Acompte de 30 % non entier en milliers d'ariary | Arrondi au millier supérieur sans nombres à virgule | Vérification PHP ponctuelle |
+| 9 | R5 | Nuits du 5 et du 6 janvier | Haute saison puis basse saison | Vérification PHP ponctuelle |
+| 10 | R5 | Nuits du 14 et du 15 juillet | Moyenne saison puis haute saison | Vérification PHP ponctuelle |
+| 11 | R5 | Nuits du 15 et du 16 septembre | Haute saison puis moyenne saison | Vérification PHP ponctuelle |
+| 12 | R5 | Nuits du 14 et du 15 décembre | Basse saison puis haute saison | Vérification PHP ponctuelle |
+| 13 | R6 | Nuit du jeudi 4 février 2027 | Pas de majoration week-end : 180 000 Ar | Vérification PHP ponctuelle |
+| 14 | R6 | Nuit du vendredi 5 février 2027 | Majoration week-end : 216 000 Ar | Vérification PHP ponctuelle |
+| 15 | R6 | Nuit du vendredi 16 juillet 2027 | Saison et week-end multipliés : 324 000 Ar | Vérification PHP ponctuelle |
+| 16 | R6 | Résultat avec une fraction de 0,5 Ar | Arrondi à l'ariary supérieur | Vérification PHP ponctuelle |
+| 17 | R7 | Nuit du 24 décembre incluse | Minimum de 5 nuits | Vérification PHP ponctuelle |
+| 18 | R7 | Départ le 24 décembre, nuit du 24 exclue | Pas de minimum festif ; haute saison impose 3 nuits | Vérification PHP ponctuelle |
+| 19 | R7 | Nuit du 2 janvier | Minimum de 3 nuits : haute saison, hors période festive | Vérification PHP ponctuelle |
+| 20 | R2 | Arrivée le jour du départ d'une réservation | Disponible : aucune nuit commune | Vérification SQLite en mémoire |
+| 21 | R2 | Une nuit commune avec une réservation confirmée | Indisponible | Vérification SQLite en mémoire |
+| 22 | R2 | Réservation annulée qui chevauche la demande | Elle ne bloque pas | Vérification SQLite en mémoire |
+| 23 | R2 | Chevauchement avec une fermeture, puis arrivée le jour de la réouverture | Refus pendant la fermeture, disponibilité à la borne de réouverture | Vérification SQLite en mémoire |
+| 24 | R8 | Séjour de 6 nuits | Aucune remise de durée | Vérification des taux aux seuils |
+| 25 | R8 | Séjour de 7 ou 13 nuits | Remise de 10 % | Vérification des taux aux seuils |
+| 26 | R8 | Séjour de 14 nuits ou plus | Remise de 15 % | Vérification des taux aux seuils |
+| 27 | R9 | Un seul séjour terminé, puis exactement deux | 0 %, puis 5 % de fidélité | Vérification SQLite en mémoire |
+| 28 | R9 | Cinq séjours terminés pour un courriel avec casse différente et espaces autour | 8 %; la casse et les espaces extérieurs sont ignorés | Vérification SQLite en mémoire |
+| 29 | R9 | Séjour confirmé dont le départ est après la date du jour, ou séjour terminé annulé | Aucun ne compte parmi les séjours terminés | Vérification SQLite en mémoire |
+| 30 | R9 | Au moins cinq séjours terminés mais une nuit du nouveau séjour est en haute saison | Aucune remise de fidélité | Vérification SQLite en mémoire |
+| 31 | R10 | Les taux de durée et de fidélité sont égaux et non nuls | La remise de longue durée est retenue | Vérification PHP ponctuelle |
+| 32 | R10 | La remise de fidélité est supérieure à celle de durée | Seule la fidélité est retenue | Vérification PHP ponctuelle |
+| 33 | R10 | Un montant de remise comporte exactement 50 centimes d'ariary | Arrondi à l'ariary supérieur, sans nombres à virgule | Vérification PHP ponctuelle |
+| 34 | R11 | Deux adultes pour 3 nuits | Taxe de 12 000 Ar | Vérification PHP ponctuelle |
+| 35 | R11 | Deux adultes pour 14 nuits | Taxe plafonnée à 28 000 Ar, sur 7 nuits | Vérification PHP ponctuelle |
+| 36 | R11 | Nombre d'enfants différent | Aucun effet : le calcul prend seulement les adultes | Vérification de la signature et du calcul |
+| 37 | R12 | Arrivée dans 6 jours | Acompte égal au net | Vérification PHP ponctuelle |
+| 38 | R12 | Arrivée dans exactement 7 jours | Acompte normal : 30 % du net, arrondi au millier supérieur | Vérification PHP ponctuelle |
+| 39 | R12 | Net inférieur au montant arrondi de l'acompte | Acompte plafonné au net | Vérification PHP ponctuelle |
+| 40 | R12 | Acompte de 30 % non entier en milliers d'ariary | Arrondi au millier supérieur sans nombres à virgule | Vérification PHP ponctuelle |
 
 ## Table de décision de l'annulation
 
