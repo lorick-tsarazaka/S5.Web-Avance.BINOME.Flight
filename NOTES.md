@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** TSARAZAKA Tsilavina Lorick (3892) et AKO Rivaldo (3933)
+**Groupe / classe :** A / S5
 
 ## Répartition du travail
 
@@ -15,11 +15,20 @@
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
+`ReglesDemande` vérifie les dates (R1), la durée maximale et la présence d'un adulte (R4), ainsi que la capacité (R3). La route `POST /devis` affiche les refus de ces règles.
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 | Date au format `2027-2-5` | Refus : format exact `AAAA-MM-JJ` requis | Vérification PHP ponctuelle |
+| 2 | R1 | 30 février | Refus : une date impossible est invalide | Vérification PHP ponctuelle |
+| 3 | R1 | Arrivée le jour du départ | Refus : le départ doit être strictement après l'arrivée | Vérification PHP ponctuelle |
+| 4 | R1 | Arrivée le jour simulé | Acceptée : arriver le jour même est permis | Vérification PHP ponctuelle |
+| 5 | R3 | 2 adultes et 1 enfant dans un bungalow de 2 places | Refus : les enfants sont arrondis au nombre de places supérieur | Vérification PHP ponctuelle |
+| 6 | R3 | 2 adultes et 4 enfants dans un bungalow de 4 places | Acceptée : 4 enfants occupent 2 places | Vérification PHP ponctuelle |
+| 7 | R4 | Séjour de 31 nuits | Refus : maximum 30 nuits | Vérification PHP ponctuelle |
+| 8 | R4 | Aucun adulte | Refus : au moins un adulte est requis | Vérification PHP ponctuelle |
 
 ## Table de décision de l'annulation
 
@@ -29,8 +38,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
-2. Une arrivée le jour du départ précédent est permise parce que le jour du départ n'est pas une nuit du séjour. Par exemple, un client quitte un bungalow le matin et le suivant peut y arriver après le ménage le même jour.
+1. Deux séjours [arrivée, départ) se chevauchent si `arrivée1 < départ2` et `départ1 > arrivée2`. Ces deux comparaisons permettent une arrivée le jour du départ précédent.
+2. Comme dans un hôtel, un client peut libérer le bungalow le matin et le suivant arriver le même jour : ils ne partagent aucune nuit.
 
 ## Bogue le plus instructif
 
