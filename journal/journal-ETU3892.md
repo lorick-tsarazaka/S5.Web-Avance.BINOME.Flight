@@ -12,6 +12,7 @@
 | 2 | 18/12 12h54 | 1 | Branchement de la disponibilité (R2) à `POST /devis` | 3d24462 | Syntaxe PHP et revue des chevauchements/fermetures | Test SQLite en PHP indisponible : extension `pdo_sqlite` absente |
 | 3 | 18/12 12h27 | 2 | Coefficient saisonnier par nuit (R5) | 61f156a | 13 bornes de saison et date invalide |  |
 | 4 | 18/12 13h24 | 2 | Prix d'une nuit, saison et majoration week-end (R6) | 61f156a | 7 calculs de prix, arrondi à 0,5 Ar et entrées invalides |  |
+| 5 | 18/12 13h35 | 2 | Séjour minimal selon les nuits festives et de haute saison (R7) |  | 8 périodes vérifiées, dont les bornes du 24 décembre et du 1er janvier | 5cc2740 |
 
 ## Relectures croisées
 

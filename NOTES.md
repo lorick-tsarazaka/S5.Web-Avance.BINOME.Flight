@@ -21,6 +21,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 `Tarification` calcule le prix d'une nuit en multipliant le prix de base par les coefficients de saison et de week-end, puis arrondit à l'ariary (R6).
 
+`ReglesSejour` détermine le nombre minimal de nuits à partir des nuits réellement incluses dans le séjour (R7).
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
@@ -41,6 +43,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 14 | R6 | Nuit du vendredi 5 février 2027 | Majoration week-end : 216 000 Ar | Vérification PHP ponctuelle |
 | 15 | R6 | Nuit du vendredi 16 juillet 2027 | Saison et week-end multipliés : 324 000 Ar | Vérification PHP ponctuelle |
 | 16 | R6 | Résultat avec une fraction de 0,5 Ar | Arrondi à l'ariary supérieur | Vérification PHP ponctuelle |
+| 17 | R7 | Nuit du 24 décembre incluse | Minimum de 5 nuits | Vérification PHP ponctuelle |
+| 18 | R7 | Départ le 24 décembre, nuit du 24 exclue | Pas de minimum festif ; haute saison impose 3 nuits | Vérification PHP ponctuelle |
+| 19 | R7 | Nuit du 2 janvier | Minimum de 3 nuits : haute saison, hors période festive | Vérification PHP ponctuelle |
 
 ## Table de décision de l'annulation
 
