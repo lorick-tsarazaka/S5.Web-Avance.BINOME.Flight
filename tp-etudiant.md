@@ -124,6 +124,7 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans v
 
 Vocabulaire : **sous-total** = somme des prix des nuits ; **net** = sous-total − remise ; **total** = net + taxe.
 
+
 ## 2.3 Annulation et réservation sûre (niveau 3)
 
 | N° | Exigence |
