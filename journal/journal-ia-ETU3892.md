@@ -11,7 +11,7 @@
 | 1 | 12h00 | Assistant Copilot SDK | Implémenter d'abord R1, puis les validations R3/R4 du niveau 1 et les brancher à `/devis` | Modifiée | Réutilisation de `Dates::lire`, ajout de `ReglesDemande` et de la route. Pas de commit, selon la consigne. | 11 cas vérifiés par un script PHP ponctuel ; la route n'a pas pu être testée sans `pdo_sqlite` | ca7baa7 |
 | 2 | 12h54 | Assistant Copilot SDK | Brancher la disponibilité R2 à `/devis` après les validations | Gardée | Appel de `Disponibilite::estDisponible()` seulement si R1/R3/R4 sont valides. Aucun commit, selon la consigne. | PHP lint réussi ; revue statique des chevauchements, réservations annulées et fermetures. Exécution SQLite impossible sans `pdo_sqlite`. | 3d24462 |
 | 3 | 12h27 | Assistant Copilot SDK | Ajouter le calcul du coefficient de saison R5 par date de nuit | Gardée | Ajout de `Saison::coefficient`, avec validation via `Dates::lire`. Aucun commit, conformément à la consigne. | 13 bornes de saison et une date impossible vérifiées par script PHP ponctuel | 61f156a |
-| 4 | 13h24 | Assistant Copilot SDK | Ajouter le calcul du prix d'une nuit selon R6 | Gardée | Création de `Tarification::prixNuit` ; calcul entier des coefficients et arrondi avec `intdiv`. Aucun commit. | Prix de jeudi, vendredi, samedi, dimanche, haute saison et cas 0,5 Ar vérifiés par script PHP ponctuel |  |
+| 4 | 13h24 | Assistant Copilot SDK | Ajouter le calcul du prix d'une nuit selon R6 | Gardée | Création de `Tarification::prixNuit` ; calcul entier des coefficients et arrondi avec `intdiv`. Aucun commit. | Prix de jeudi, vendredi, samedi, dimanche, haute saison et cas 0,5 Ar vérifiés par script PHP ponctuel | 61f156a |
 
 ## Bilan personnel
 
