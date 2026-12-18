@@ -21,6 +21,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 `CalculRemise` compare les taux R8 et R9, retient une seule remise et arrondit son montant en ariary selon R10.
 `TaxeSejour` calcule 2 000 Ar par adulte et par nuit, plafonnée aux sept premières nuits, indépendamment des remises (R11).
 `Acompte` calcule 30 % du net, arrondi au millier supérieur, ou le net entier si l'arrivée est à moins de sept jours (R12).
+`CalculDevis` assemble les règles R5 à R12. Le contrat prix-nuit utilisé avec la personne A est `Tarification::prixNuit(int $prixBase, string $nuit): int`, signature déjà présente dans la branche; `CalculDevis` l'appelle pour chaque nuit.
 
 `Saison` renvoie le coefficient (100, 120 ou 150) pour la date de chaque nuit (R5).
 
@@ -72,6 +73,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 38 | R12 | Arrivée dans exactement 7 jours | Acompte normal : 30 % du net, arrondi au millier supérieur | Vérification PHP ponctuelle |
 | 39 | R12 | Net inférieur au montant arrondi de l'acompte | Acompte plafonné au net | Vérification PHP ponctuelle |
 | 40 | R12 | Acompte de 30 % non entier en milliers d'ariary | Arrondi au millier supérieur sans nombres à virgule | Vérification PHP ponctuelle |
+| 41 | R5 à R12 | Devis Vanille du 4 au 7 février 2027, deux adultes | Sous-total 612 000 Ar, taxe 12 000 Ar et acompte 184 000 Ar, détails des nuits affichés | Vérification HTTP de `POST /devis` |
 
 ## Table de décision de l'annulation
 
