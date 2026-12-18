@@ -5,7 +5,7 @@ namespace Bungalows;
 
 use InvalidArgumentException;
 
-/** Détermine le taux de remise correspondant à la durée du séjour (R8). */
+
 final class RemiseLongueDuree
 {
     public static function pourcentage(int $nombreNuits): int

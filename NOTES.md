@@ -17,6 +17,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 `ReglesDemande` vérifie les dates (R1), la durée maximale et la présence d'un adulte (R4), ainsi que la capacité (R3). La route `POST /devis` affiche les refus de ces règles.
 `Disponibilite` vérifie les chevauchements de réservations confirmées et de fermetures (R2). `RemiseLongueDuree` détermine le taux de remise selon le nombre de nuits (R8).
+`RemiseFidelite` compte les séjours confirmés terminés pour le courriel normalisé et détermine le taux R9; le résultat de haute saison, calculé par la règle R5, lui est fourni.
 
 ## Cas limites repérés (au moins 5)
 
@@ -37,6 +38,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 13 | R8 | Séjour de 6 nuits | Aucune remise de durée | Vérification des taux aux seuils |
 | 14 | R8 | Séjour de 7 ou 13 nuits | Remise de 10 % | Vérification des taux aux seuils |
 | 15 | R8 | Séjour de 14 nuits ou plus | Remise de 15 % | Vérification des taux aux seuils |
+| 16 | R9 | Un seul séjour terminé, puis exactement deux | 0 %, puis 5 % de fidélité | Vérification SQLite en mémoire |
+| 17 | R9 | Cinq séjours terminés pour un courriel avec casse différente et espaces autour | 8 %; la casse et les espaces extérieurs sont ignorés | Vérification SQLite en mémoire |
+| 18 | R9 | Séjour confirmé dont le départ est après la date du jour, ou séjour terminé annulé | Aucun ne compte parmi les séjours terminés | Vérification SQLite en mémoire |
+| 19 | R9 | Au moins cinq séjours terminés mais une nuit du nouveau séjour est en haute saison | Aucune remise de fidélité | Vérification SQLite en mémoire |
 
 ## Table de décision de l'annulation
 
