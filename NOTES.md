@@ -20,6 +20,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 `RemiseFidelite` compte les séjours confirmés terminés pour le courriel normalisé et détermine le taux R9; le résultat de haute saison, calculé par la règle R5, lui est fourni.
 `CalculRemise` compare les taux R8 et R9, retient une seule remise et arrondit son montant en ariary selon R10.
 `TaxeSejour` calcule 2 000 Ar par adulte et par nuit, plafonnée aux sept premières nuits, indépendamment des remises (R11).
+`Acompte` calcule 30 % du net, arrondi au millier supérieur, ou le net entier si l'arrivée est à moins de sept jours (R12).
 
 ## Cas limites repérés (au moins 5)
 
@@ -50,6 +51,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 23 | R11 | Deux adultes pour 3 nuits | Taxe de 12 000 Ar | Vérification PHP ponctuelle |
 | 24 | R11 | Deux adultes pour 14 nuits | Taxe plafonnée à 28 000 Ar, sur 7 nuits | Vérification PHP ponctuelle |
 | 25 | R11 | Nombre d'enfants différent | Aucun effet : le calcul prend seulement les adultes | Vérification de la signature et du calcul |
+| 26 | R12 | Arrivée dans 6 jours | Acompte égal au net | Vérification PHP ponctuelle |
+| 27 | R12 | Arrivée dans exactement 7 jours | Acompte normal : 30 % du net, arrondi au millier supérieur | Vérification PHP ponctuelle |
+| 28 | R12 | Net inférieur au montant arrondi de l'acompte | Acompte plafonné au net | Vérification PHP ponctuelle |
+| 29 | R12 | Acompte de 30 % non entier en milliers d'ariary | Arrondi au millier supérieur sans nombres à virgule | Vérification PHP ponctuelle |
 
 ## Table de décision de l'annulation
 
