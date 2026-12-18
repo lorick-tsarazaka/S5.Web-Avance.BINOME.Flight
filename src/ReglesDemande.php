@@ -9,14 +9,7 @@ final class ReglesDemande
     /**
      * @return list<string>
      */
-    public function erreurs(
-        string $arrivee,
-        string $depart,
-        string $jour,
-        int $adultes,
-        int $enfants,
-        ?int $capacite
-    ): array {
+    public function erreurs(string $arrivee,string $depart,string $jour,int $adultes,int $enfants,?int $capacite): array {
         $dateArrivee = Dates::lire($arrivee);
         $dateDepart = Dates::lire($depart);
         $dateJour = Dates::lire($jour);

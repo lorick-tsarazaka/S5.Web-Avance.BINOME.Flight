@@ -9,10 +9,7 @@ use PDO;
 final class Disponibilite
 {
     public function __construct(private PDO $db){}
-    /**
-     * Les séjours sont des intervalles [arrivée, départ) : un départ le jour
-     * d'une nouvelle arrivée ne constitue donc pas un conflit.
-     */
+    
     public function estDisponible(int $idBungalow,string $arrivee,string $depart,?int $reservationAIgnorer = null): bool {
         $sql = <<<'SQL'
             SELECT COUNT(*)
