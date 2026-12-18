@@ -246,7 +246,4 @@ Flight::route('POST /annuler/@id', function ($id): void {
     ]);
 });
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
-
 Flight::start();
