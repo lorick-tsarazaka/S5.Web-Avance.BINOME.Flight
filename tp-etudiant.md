@@ -147,7 +147,7 @@ Les seuils en jours de la colonne « haute saison » sont ceux écrits entre par
 - Le séjour minimal (R7) et l'indisponibilité (R2) ne sont contrôlés que si la demande est valide. Les deux refus peuvent alors s'afficher ensemble.
 - Une réservation acceptée enregistre le net, la taxe et l'acompte (considéré comme **versé**) dans la table `reservation`.
 - Une annulation est une suppression **logique** : la ligne reste, son statut devient `ANNULEE`, et la pénalité, le remboursement et la date d'annulation sont enregistrés. Une réservation annulée ne bloque plus le bungalow.
-- Refus d'annulation : réservation inconnue, réservation déjà annulée, date d'annulation égale ou postérieure au départ (séjour terminé).
+- Refus d'annulation : réservation inconnue, résdéjà annulée, date d'annulation égale ou postérieure au départ (séjour terminé).
 - Un numéro de bungalow inexistant est refusé.
 
 ---
@@ -160,7 +160,7 @@ Les seuils en jours de la colonne « haute saison » sont ceux écrits entre par
 
 1. Ajoutez la route `POST /devis`. À ce niveau, elle contrôle la demande (R1, R3, R4) et la disponibilité (R2), puis affiche soit la liste des refus, soit un message « demande acceptable ».
 2. Écrivez la logique dans des classes de `src/`. La disponibilité interroge la base avec **une requête SQL** qui compte les lignes en conflit, avec des paramètres liés. N'écrivez pas une boucle PHP sur toutes les réservations.
-3. Prévoyez que la disponibilité puisse ignorer une réservation précise : ce sera utile pour modifier un séjour existant.
+3. Prévoyez que la disponibilité puisse ignorer une réservervation ation précise : ce sera utile pour modifier un séjour existant.
 
 Avant de coder, complétez ce tableau à la main :
 
