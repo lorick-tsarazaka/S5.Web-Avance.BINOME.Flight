@@ -8,7 +8,7 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 12h00 | 1 | Validation des dates, de la capacité et des limites (R1, R3, R4) | — (aucun commit, conformément à la consigne) | 11 vérifications PHP ponctuelles |  |
+| 1 | 18/12 12h00 | 1 | Validation des dates, de la capacité et des limites (R1, R3, R4) | ca7baa7 | 11 vérifications PHP ponctuelles |  |
 
 ## Relectures croisées
 

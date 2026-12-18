@@ -8,7 +8,7 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 12h00 | Assistant Copilot SDK | Implémenter d'abord R1, puis les validations R3/R4 du niveau 1 et les brancher à `/devis` | Modifiée | Réutilisation de `Dates::lire`, ajout de `ReglesDemande` et de la route. Pas de commit, selon la consigne. | 11 cas vérifiés par un script PHP ponctuel ; la route n'a pas pu être testée sans `pdo_sqlite` | — (aucun commit) |
+| 1 | 12h00 | Assistant Copilot SDK | Implémenter d'abord R1, puis les validations R3/R4 du niveau 1 et les brancher à `/devis` | Modifiée | Réutilisation de `Dates::lire`, ajout de `ReglesDemande` et de la route. Pas de commit, selon la consigne. | 11 cas vérifiés par un script PHP ponctuel ; la route n'a pas pu être testée sans `pdo_sqlite` | ca7baa7 |
 
 ## Bilan personnel
 
