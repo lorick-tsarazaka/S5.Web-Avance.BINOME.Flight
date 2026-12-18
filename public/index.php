@@ -11,6 +11,7 @@ use Bungalows\Dates;
 use Bungalows\Disponibilite;
 use Bungalows\ReglesDemande;
 use Bungalows\ReglesSejour;
+use Bungalows\ReservationSecurisee;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -127,11 +128,51 @@ Flight::route('POST /devis', function (): void {
             'erreurs' => $erreurs,
             'lignes' => $lignes,
             'detail' => $detail,
-            'reservable' => false,
+            'reservable' => $erreurs === [],
         ],
         'message' => $erreurs
             ? ['type' => 'erreur', 'texte' => 'Demande refusée.']
             : ['type' => 'ok', 'texte' => 'Demande acceptable.'],
+    ]);
+});
+
+Flight::route('POST /reserver', function (): void {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $resultat = (new ReservationSecurisee(Base::ouvrir()))->reserver(
+        $saisie['id_bungalow'],
+        $saisie['nom_client'],
+        $saisie['email'],
+        $saisie['arrivee'],
+        $saisie['depart'],
+        $saisie['adultes'],
+        $saisie['enfants'],
+        $jour
+    );
+
+    if ($resultat['erreurs'] !== []) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => [
+                'erreurs' => $resultat['erreurs'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation refusée.'],
+        ]);
+        return;
+    }
+
+    page([
+        'message' => [
+            'type' => 'ok',
+            'texte' => sprintf(
+                'Réservation n°%d confirmée. Acompte versé : %s Ar.',
+                $resultat['id'],
+                number_format($resultat['devis']['acompte'], 0, ',', ' ')
+            ),
+        ],
     ]);
 });
 
@@ -204,8 +245,5 @@ Flight::route('POST /annuler/@id', function ($id): void {
         ],
     ]);
 });
-
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
 
 Flight::start();

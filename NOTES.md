@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | Validation de la demande (R1, R3, R4) | Disponibilité (R2) |
 | 2 | Saisons, week-end, séjour minimal (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
-| 3 | | |
+| 3 | Annulation (R13, R14) | Réservation sûre (R9, R15) |
 
 ## Architecture choisie
 
@@ -30,6 +30,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 `ReglesSejour` détermine le nombre minimal de nuits à partir des nuits réellement incluses dans le séjour (R7).
 
 `CalculAnnulation` calcule le taux R13 selon le nombre de jours avant l'arrivée et double les seuils R14 selon la saison de la nuit d'arrivée, puis calcule la pénalité, le remboursement et le reste dû.
+
+`ReservationSecurisee` recommence les validations et le calcul du devis, vérifie la disponibilité puis insère la réservation dans une transaction `BEGIN IMMEDIATE`. `concurrence.php` illustre la double réservation sans verrou et son refus avec cette méthode.
 
 ## Cas limites repérés (au moins 5)
 
@@ -88,6 +90,11 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 51 | R14 | Arrivée en haute saison, annulation 4 jours avant | Pénalité de 70 % | Vérification PHP ponctuelle |
 | 52 | R14 | Arrivée en haute saison, annulation 3 jours avant | Pénalité de 100 % | Vérification PHP ponctuelle |
 | 53 | R14 | Arrivées les 14 et 15 juillet, annulation 13 jours avant | 30 % puis 70 % ; seule la nuit d'arrivée détermine la saison | Vérification PHP ponctuelle |
+| 54 | R15 | Réservation valide; vérifier les champs enregistrés | `CONFIRMEE`, net, taxe et acompte enregistrés ensemble | Vérification SQLite en mémoire |
+| 55 | R15 | Réserver deux fois le même séjour | La seconde demande est refusée sans insertion | Vérification SQLite en mémoire |
+| 56 | R15 | Exception lors de l'insertion | La transaction est annulée et une réservation ultérieure peut réussir | Déclencheur de test dans SQLite en mémoire |
+| 57 | R15 | Deux contrôles libres puis deux insertions sans verrou | Deux réservations chevauchantes peuvent être insérées | Exécution de `php concurrence.php` |
+| 58 | R15 | La première transaction détient `BEGIN IMMEDIATE` | La seconde demande est bloquée, puis refusée après le commit de la première | Exécution de `php concurrence.php` |
 
 ## Table de décision de l'annulation
 
