@@ -9,6 +9,11 @@
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 1 | 11h20 | Chatgpt | correction de requete de controle disponibilite | Gardée | Classe `Disponibilite` avec requête SQL  | Vérifications des chevauchements, fermetures et exclusions en SQLite mémoire | `43b1493` |
+| 2 | 13h16 | Chatgpt | corriger la fonction qui clalcul al remise  | Gardée | `CalculRemise` retient la plus forte et privilégie la durée à égalité | Vérification des cas d'égalité, de sélection et d'arrondi | `a811240` |
+
+
+
+
 
 ## Bilan personnel
 
