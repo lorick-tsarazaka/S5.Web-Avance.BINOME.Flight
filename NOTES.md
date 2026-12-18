@@ -29,6 +29,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 `ReglesSejour` détermine le nombre minimal de nuits à partir des nuits réellement incluses dans le séjour (R7).
 
+`CalculAnnulation` calcule le taux R13 selon le nombre de jours avant l'arrivée, puis la pénalité, le remboursement et le reste dû.
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
@@ -74,6 +76,12 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 39 | R12 | Net inférieur au montant arrondi de l'acompte | Acompte plafonné au net | Vérification PHP ponctuelle |
 | 40 | R12 | Acompte de 30 % non entier en milliers d'ariary | Arrondi au millier supérieur sans nombres à virgule | Vérification PHP ponctuelle |
 | 41 | R5 à R12 | Devis Vanille du 4 au 7 février 2027, deux adultes | Sous-total 612 000 Ar, taxe 12 000 Ar et acompte 184 000 Ar, détails des nuits affichés | Vérification HTTP de `POST /devis` |
+| 42 | R13 | Annulation 14 jours avant | Pénalité de 0 % | Vérification PHP ponctuelle |
+| 43 | R13 | Annulation 13 jours avant | Pénalité de 30 % | Vérification PHP ponctuelle |
+| 44 | R13 | Annulation 6 jours avant | Pénalité de 70 % | Vérification PHP ponctuelle |
+| 45 | R13 | Annulation le jour de l'arrivée ou après | Pénalité de 100 % | Vérification PHP ponctuelle |
+| 46 | R13 | Somme versée supérieure ou inférieure à la pénalité | Calcul du remboursement ou du reste dû, jamais les deux | Vérification PHP ponctuelle |
+| 47 | R13 | Pénalité avec fraction de 0,5 Ar | Arrondi à l'ariary supérieur | Vérification PHP ponctuelle |
 
 ## Table de décision de l'annulation
 
