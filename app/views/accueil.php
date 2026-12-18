@@ -108,7 +108,7 @@ $s = $saisie;
           <form method="post" action="/annuler/<?= $e($r['id']) ?>"><input type="hidden" name="jour" value="<?= $e($jour) ?>"><button>Annuler</button></form>
         <?php endif; ?></td>
       </tr>
-    <?php endforeach; ?>
+    <?php endforeach; ?> 
   </table>
   <p><small>Date du jour utilisée pour l'annulation : <?= $e($jour) ?> (modifiable dans le formulaire).</small></p>
 </section>

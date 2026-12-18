@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** TSARAZAKA Tsilavina Lorick (3892) et AKO Rivaldo (3933)
+**Groupe / classe :** A / S5
 
 ## Répartition du travail
 
