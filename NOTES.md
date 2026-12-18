@@ -29,7 +29,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 `ReglesSejour` détermine le nombre minimal de nuits à partir des nuits réellement incluses dans le séjour (R7).
 
-`CalculAnnulation` calcule le taux R13 selon le nombre de jours avant l'arrivée, puis la pénalité, le remboursement et le reste dû.
+`CalculAnnulation` calcule le taux R13 selon le nombre de jours avant l'arrivée et double les seuils R14 selon la saison de la nuit d'arrivée, puis calcule la pénalité, le remboursement et le reste dû.
 
 ## Cas limites repérés (au moins 5)
 
@@ -82,6 +82,12 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 45 | R13 | Annulation le jour de l'arrivée ou après | Pénalité de 100 % | Vérification PHP ponctuelle |
 | 46 | R13 | Somme versée supérieure ou inférieure à la pénalité | Calcul du remboursement ou du reste dû, jamais les deux | Vérification PHP ponctuelle |
 | 47 | R13 | Pénalité avec fraction de 0,5 Ar | Arrondi à l'ariary supérieur | Vérification PHP ponctuelle |
+| 48 | R14 | Arrivée en haute saison, annulation 28 jours avant | Pénalité de 0 % | Vérification PHP ponctuelle |
+| 49 | R14 | Arrivée en haute saison, annulation 27 jours avant | Pénalité de 30 % | Vérification PHP ponctuelle |
+| 50 | R14 | Arrivée en haute saison, annulation 13 jours avant | Pénalité de 70 % | Vérification PHP ponctuelle |
+| 51 | R14 | Arrivée en haute saison, annulation 4 jours avant | Pénalité de 70 % | Vérification PHP ponctuelle |
+| 52 | R14 | Arrivée en haute saison, annulation 3 jours avant | Pénalité de 100 % | Vérification PHP ponctuelle |
+| 53 | R14 | Arrivées les 14 et 15 juillet, annulation 13 jours avant | 30 % puis 70 % ; seule la nuit d'arrivée détermine la saison | Vérification PHP ponctuelle |
 
 ## Table de décision de l'annulation
 

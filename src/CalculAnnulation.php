@@ -26,7 +26,8 @@ final class CalculAnnulation
         }
 
         $joursAvant = Dates::ecartJours($dateAnnulation, $arrivee);
-        $pourcentage = self::pourcentage($joursAvant);
+        $arriveeHauteSaison = Saison::coefficient($arrivee) === 150;
+        $pourcentage = self::pourcentage($joursAvant, $arriveeHauteSaison);
 
         if ($pourcentage === 0) {
             $penalite = 0;
@@ -46,15 +47,19 @@ final class CalculAnnulation
         ];
     }
 
-    private static function pourcentage(int $joursAvant): int
+    private static function pourcentage(int $joursAvant, bool $arriveeHauteSaison): int
     {
-        if ($joursAvant >= 14) {
+        $seuilSansPenalite = $arriveeHauteSaison ? 28 : 14;
+        $seuilTrentePourcent = $arriveeHauteSaison ? 14 : 7;
+        $seuilSoixanteDixPourcent = $arriveeHauteSaison ? 4 : 2;
+
+        if ($joursAvant >= $seuilSansPenalite) {
             return 0;
         }
-        if ($joursAvant >= 7) {
+        if ($joursAvant >= $seuilTrentePourcent) {
             return 30;
         }
-        if ($joursAvant >= 2) {
+        if ($joursAvant >= $seuilSoixanteDixPourcent) {
             return 70;
         }
 
