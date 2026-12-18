@@ -11,7 +11,7 @@
 | 1 | 18/12 11h14 | 1 | Disponibilité avec réservations confirmées et fermetures (R2) | `43b1493`(Ajout du contrôle de disponibilité des bungalows) | Cas limites de chevauchement, fermeture et réservation ignorée | Une requête SQL paramétrée compte les conflits |
 | 2 | 18/12 12h27 | 2 | Seuil de remise de longue durée (R8) | `92fad21` | 6, 7, 13 et 14 nuits : 0 %, 10 %, 10 % et 15 % | Le seuil de 14 nuits est prioritaire sur celui de 7 nuits |
 | 3 | 18/12 12h56 | 2 | Remise de fidélité (R9) | `ed9bd40` (Ajout de calcul de remise de fidélité) | 1, 2 et 5 séjours terminés; courriel normalisé; haute saison | Les séjours futurs et annulés sont exclus |
-| 4 | 18/12 13h16 | 2 | Choix et calcul d'une remise unique (R10) | après commit | Remise égale, fidélité supérieure, arrondi de 0,5 Ar | Les taux R8 et R9 ne se cumulent pas |
+| 4 | 18/12 13h16 | 2 | Choix et calcul d'une remise unique (R10) | `a811240` (Ajout du calcul de remise non cumulable) | Remise égale, fidélité supérieure, arrondi de 0,5 Ar | Les taux R8 et R9 ne se cumulent pas |
 
 ## Relectures croisées
 
