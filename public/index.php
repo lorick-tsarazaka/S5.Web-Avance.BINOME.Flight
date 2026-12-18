@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\CalculDevis;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
 use Bungalows\ReglesDemande;
@@ -61,9 +62,9 @@ Flight::route('POST /devis', function (): void {
     $jour = jourDuFormulaire();
     $db = Base::ouvrir();
 
-    $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+    $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = :id');
     $requete->execute(['id' => $saisie['id_bungalow']]);
-    $capacite = $requete->fetchColumn();
+    $bungalow = $requete->fetch();
 
     $erreurs = (new ReglesDemande())->erreurs(
         $saisie['arrivee'],
@@ -71,7 +72,7 @@ Flight::route('POST /devis', function (): void {
         $jour,
         $saisie['adultes'],
         $saisie['enfants'],
-        $capacite === false ? null : (int) $capacite
+        $bungalow === false ? null : (int) $bungalow['capacite']
     );
 
     if ($erreurs === []) {
@@ -89,12 +90,42 @@ Flight::route('POST /devis', function (): void {
         }
     }
 
+    $lignes = [];
+    $detail = [];
+    if ($erreurs === []) {
+        $devis = (new CalculDevis($db))->calculer(
+            (int) $bungalow['prix_base'],
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $saisie['email'],
+            $saisie['adultes'],
+            $jour
+        );
+        $typeRemise = $devis['remise']['type'] === 'aucune'
+            ? 'Remise (aucune)'
+            : sprintf(
+                'Remise (%s, %d %%)',
+                $devis['remise']['type'],
+                $devis['remise']['pourcentage']
+            );
+        $lignes = [
+            ['Nombre de nuits', $devis['nombre_nuits'] . ' nuits'],
+            ['Sous-total', $devis['sous_total']],
+            [$typeRemise, $devis['remise']['montant']],
+            ['Net après remise', $devis['net']],
+            ['Taxe de séjour (à payer sur place)', $devis['taxe']],
+            ['Total du séjour', $devis['total']],
+            ['Acompte à verser en ligne', $devis['acompte']],
+        ];
+        $detail = $devis['detail'];
+    }
+
     page([
         'saisie' => $saisie,
         'resultat' => [
             'erreurs' => $erreurs,
-            'lignes' => [],
-            'detail' => [],
+            'lignes' => $lignes,
+            'detail' => $detail,
             'reservable' => false,
         ],
         'message' => $erreurs
