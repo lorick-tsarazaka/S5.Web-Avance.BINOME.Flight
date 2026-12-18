@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** TSARAZAKA Tsilavina Lorick
+**Numéro étudiant :** ETU3892
+**Binôme avec :** AKO Rivaldo (ETU3933)
 
 ## Mode d'emploi
 
