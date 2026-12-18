@@ -19,6 +19,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 `Saison` renvoie le coefficient (100, 120 ou 150) pour la date de chaque nuit (R5).
 
+`Tarification` calcule le prix d'une nuit en multipliant le prix de base par les coefficients de saison et de week-end, puis arrondit à l'ariary (R6).
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
@@ -35,6 +37,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 10 | R5 | Nuits du 14 et du 15 juillet | Moyenne saison puis haute saison | Vérification PHP ponctuelle |
 | 11 | R5 | Nuits du 15 et du 16 septembre | Haute saison puis moyenne saison | Vérification PHP ponctuelle |
 | 12 | R5 | Nuits du 14 et du 15 décembre | Basse saison puis haute saison | Vérification PHP ponctuelle |
+| 13 | R6 | Nuit du jeudi 4 février 2027 | Pas de majoration week-end : 180 000 Ar | Vérification PHP ponctuelle |
+| 14 | R6 | Nuit du vendredi 5 février 2027 | Majoration week-end : 216 000 Ar | Vérification PHP ponctuelle |
+| 15 | R6 | Nuit du vendredi 16 juillet 2027 | Saison et week-end multipliés : 324 000 Ar | Vérification PHP ponctuelle |
+| 16 | R6 | Résultat avec une fraction de 0,5 Ar | Arrondi à l'ariary supérieur | Vérification PHP ponctuelle |
 
 ## Table de décision de l'annulation
 
