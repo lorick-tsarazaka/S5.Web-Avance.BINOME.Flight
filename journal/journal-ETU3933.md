@@ -9,7 +9,7 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 11h14 | 1 | Disponibilité avec réservations confirmées et fermetures (R2) | `43b1493`(Ajout du contrôle de disponibilité des bungalows) | Cas limites de chevauchement, fermeture et réservation ignorée | Une requête SQL paramétrée compte les conflits |
-| 2 | 18/12 12h27 | 2 | Seuil de remise de longue durée (R8) | après commit | 6, 7, 13 et 14 nuits : 0 %, 10 %, 10 % et 15 % | Le seuil de 14 nuits est prioritaire sur celui de 7 nuits |
+| 2 | 18/12 12h27 | 2 | Seuil de remise de longue durée (R8) | `92fad21` | 6, 7, 13 et 14 nuits : 0 %, 10 %, 10 % et 15 % | Le seuil de 14 nuits est prioritaire sur celui de 7 nuits |
 
 ## Relectures croisées
 
