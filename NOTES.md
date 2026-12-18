@@ -19,6 +19,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 `Disponibilite` vérifie les chevauchements de réservations confirmées et de fermetures (R2). `RemiseLongueDuree` détermine le taux de remise selon le nombre de nuits (R8).
 `RemiseFidelite` compte les séjours confirmés terminés pour le courriel normalisé et détermine le taux R9; le résultat de haute saison, calculé par la règle R5, lui est fourni.
 `CalculRemise` compare les taux R8 et R9, retient une seule remise et arrondit son montant en ariary selon R10.
+`TaxeSejour` calcule 2 000 Ar par adulte et par nuit, plafonnée aux sept premières nuits, indépendamment des remises (R11).
 
 ## Cas limites repérés (au moins 5)
 
@@ -46,6 +47,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 20 | R10 | Les taux de durée et de fidélité sont égaux et non nuls | La remise de longue durée est retenue | Vérification PHP ponctuelle |
 | 21 | R10 | La remise de fidélité est supérieure à celle de durée | Seule la fidélité est retenue | Vérification PHP ponctuelle |
 | 22 | R10 | Un montant de remise comporte exactement 50 centimes d'ariary | Arrondi à l'ariary supérieur, sans nombres à virgule | Vérification PHP ponctuelle |
+| 23 | R11 | Deux adultes pour 3 nuits | Taxe de 12 000 Ar | Vérification PHP ponctuelle |
+| 24 | R11 | Deux adultes pour 14 nuits | Taxe plafonnée à 28 000 Ar, sur 7 nuits | Vérification PHP ponctuelle |
+| 25 | R11 | Nombre d'enfants différent | Aucun effet : le calcul prend seulement les adultes | Vérification de la signature et du calcul |
 
 ## Table de décision de l'annulation
 
