@@ -8,9 +8,6 @@ use InvalidArgumentException;
 
 final class CalculRemise
 {
-    /**
-     * @return array{type: string, pourcentage: int, montant: int}
-     */
     public static function calculer(int $sousTotal,int $pourcentageLongueDuree,int $pourcentageFidelite): array {
         if ($sousTotal < 0 || $pourcentageLongueDuree < 0 || $pourcentageLongueDuree > 100
             || $pourcentageFidelite < 0 || $pourcentageFidelite > 100) {

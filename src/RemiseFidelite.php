@@ -9,15 +9,9 @@ use PDO;
 
 final class RemiseFidelite
 {
-    public function __construct(private PDO $db)
-    {
-    }
+    public function __construct(private PDO $db){}
 
-    public function pourcentage(
-        string $email,
-        string $jour,
-        bool $contientNuitHauteSaison
-    ): int {
+    public function pourcentage(string $email,string $jour,bool $contientNuitHauteSaison): int {
         if (Dates::lire($jour) === null) {
             throw new InvalidArgumentException('La date du jour doit être au format AAAA-MM-JJ.');
         }
