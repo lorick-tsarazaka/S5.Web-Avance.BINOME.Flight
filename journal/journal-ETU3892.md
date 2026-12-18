@@ -10,7 +10,8 @@
 |---|---|---|---|---|---|---|
 | 1 | 18/12 12h00 | 1 | Validation des dates, de la capacité et des limites (R1, R3, R4) | ca7baa7 | 11 vérifications PHP ponctuelles |  |
 | 2 | 18/12 12h54 | 1 | Branchement de la disponibilité (R2) à `POST /devis` | 3d24462 | Syntaxe PHP et revue des chevauchements/fermetures | Test SQLite en PHP indisponible : extension `pdo_sqlite` absente |
-| 3 | 18/12 12h27 | 2 | Coefficient saisonnier par nuit (R5) |  | 13 bornes de saison et date invalide |  |
+| 3 | 18/12 12h27 | 2 | Coefficient saisonnier par nuit (R5) | 61f156a | 13 bornes de saison et date invalide |  |
+| 4 | 18/12 13h24 | 2 | Prix d'une nuit, saison et majoration week-end (R6) | 61f156a | 7 calculs de prix, arrondi à 0,5 Ar et entrées invalides |  |
 
 ## Relectures croisées
 
