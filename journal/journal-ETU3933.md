@@ -15,7 +15,7 @@
 | 5 | 18/12 13h31 | 2 | Calcul de la taxe de séjour (R11) | `538f8e6` | 2 adultes × 3 nuits : 12 000 Ar; 2 adultes × 14 nuits : 28 000 Ar | Les enfants ne sont pas inclus et les remises n'affectent pas la taxe |
 | 6 | 18/12 13h51 | 2 | Calcul de l'acompte selon le net et le délai d'arrivée (R12) | `fbd8245` (ajout calcul de l'accompte selon le net) | Arrivée dans 6 jours, exactement 7 jours, arrondi au millier et plafond au net | La date du jour est fournie en paramètre |
 | 7 | 18/12 14h14 | 2 | Intégration du devis R5 à R12 dans `POST /devis` | `70b6545`  (integrationR5->R12 au devis) | Exemple A, neuf jeux de tarification et séjour sous le minimum | Contrat de prix par nuit vérifié avec la méthode de la personne A |
-| 8 | 18/12 15h07 | 3 | Réservation et transaction (R15) | À renseigner après commit | Insertion, doublon refusé, rollback d'exception et deux connexions SQLite | Acompte, net et taxe sauvegardés avec le statut confirmé |
+| 8 | 18/12 15h07 | 3 | Réservation et transaction (R15) | `70b6545` | Insertion, doublon refusé, rollback d'exception et deux connexions SQLite | Acompte, net et taxe sauvegardés avec le statut confirmé |
 
 ## Relectures croisées
 
