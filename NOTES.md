@@ -8,7 +8,7 @@
 | Niveau | Personne A | Personne B |
 |---|---|---|
 | 1 | Validation de la demande (R1, R3, R4) | Disponibilité (R2) |
-| 2 | | |
+| 2 | Saisons, week-end et séjour minimal (R5 à R7) | Remises, taxe et acompte (R8 à R12) |
 | 3 | | |
 
 ## Architecture choisie
@@ -16,6 +16,7 @@
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 `ReglesDemande` vérifie les dates (R1), la durée maximale et la présence d'un adulte (R4), ainsi que la capacité (R3). La route `POST /devis` affiche les refus de ces règles.
+`Disponibilite` vérifie les chevauchements de réservations confirmées et de fermetures (R2). `RemiseLongueDuree` détermine le taux de remise selon le nombre de nuits (R8).
 
 ## Cas limites repérés (au moins 5)
 
@@ -29,18 +30,35 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 6 | R3 | 2 adultes et 4 enfants dans un bungalow de 4 places | Acceptée : 4 enfants occupent 2 places | Vérification PHP ponctuelle |
 | 7 | R4 | Séjour de 31 nuits | Refus : maximum 30 nuits | Vérification PHP ponctuelle |
 | 8 | R4 | Aucun adulte | Refus : au moins un adulte est requis | Vérification PHP ponctuelle |
+| 9 | R2 | Arrivée le jour du départ d'une réservation | Disponible : aucune nuit commune | Vérification SQLite en mémoire |
+| 10 | R2 | Une nuit commune avec une réservation confirmée | Indisponible | Vérification SQLite en mémoire |
+| 11 | R2 | Réservation annulée qui chevauche la demande | Elle ne bloque pas | Vérification SQLite en mémoire |
+| 12 | R2 | Chevauchement avec une fermeture, puis arrivée le jour de la réouverture | Refus pendant la fermeture, disponibilité à la borne de réouverture | Vérification SQLite en mémoire |
+| 13 | R8 | Séjour de 6 nuits | Aucune remise de durée | Vérification des taux aux seuils |
+| 14 | R8 | Séjour de 7 ou 13 nuits | Remise de 10 % | Vérification des taux aux seuils |
+| 15 | R8 | Séjour de 14 nuits ou plus | Remise de 15 % | Vérification des taux aux seuils |
 
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+| 14 ou plus | 0 % | 28 jours ou plus : 0 % |
+| 7 à 13 | 30 % | 14 à 27 jours : 30 % |
+| 2 à 6 | 70 % | 4 à 13 jours : 70 % |
+| 0 ou 1, ou arrivée dépassée | 100 % | 0 à 3 jours, ou arrivée dépassée : 100 % |
+
+En haute saison, les seuils en jours sont doublés; seule la nuit d'arrivée détermine la colonne applicable.
 
 ## Réponses aux questions
 
 1. Deux séjours [arrivée, départ) se chevauchent si `arrivée1 < départ2` et `départ1 > arrivée2`. Ces deux comparaisons permettent une arrivée le jour du départ précédent.
 2. Comme dans un hôtel, un client peut libérer le bungalow le matin et le suivant arriver le même jour : ils ne partagent aucune nuit.
+3. Dans l'exemple C, la remise de fidélité est applicable mais de 8 %, moins que la remise de longue durée de 10 % : R10 retient seulement la plus forte. Dans l'exemple E, la fidélité est non applicable selon R9 parce qu'une nuit est de haute saison; le séjour de cinq nuits n'atteint pas non plus le seuil de remise de durée.
+4. La taxe est limitée aux sept premières nuits : `2 adultes × 7 nuits × 2 000 Ar = 28 000 Ar`.
+5. Treize jours avant le 14 juillet, le palier hors haute saison donne 30 %. Pour une arrivée le 15 juillet, les seuils sont doublés et 13 jours relève du palier 4 à 13 jours, donc 70 %.
+6. Une suppression perdrait l'historique de la réservation, notamment la somme versée et les informations d'annulation (date, pénalité et remboursement). Le statut `ANNULEE` conserve ces données tout en libérant le bungalow.
+7. Sans verrou, deux clients peuvent tous deux vérifier la disponibilité avant d'insérer : A vérifie (libre), B vérifie (libre), A insère, puis B insère. `BEGIN IMMEDIATE` prend le verrou d'écriture avant la vérification; la seconde transaction attend ou échoue, puis voit la première réservation et refuse le conflit.
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+Le piège classique serait d'utiliser `<=` dans le chevauchement : un départ suivi d'une arrivée le même jour serait alors refusé à tort. Les séjours sont des intervalles `[arrivée, départ)`, donc les deux comparaisons doivent être strictes. Les tests de bordure confirment que 10→14 et 14→16 sont compatibles alors que 10→14 et 13→15 ne le sont pas.

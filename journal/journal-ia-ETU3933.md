@@ -10,6 +10,7 @@
 |---|---|---|---|---|---|---|---|
 | 1 | 11h20 | Chatgpt | correction de requete de controle disponibilite | Gardée | Classe `Disponibilite` avec requête SQL  | Vérifications des chevauchements, fermetures et exclusions en SQLite mémoire | `43b1493` |
 
+
 ## Bilan personnel
 
 1. L'IA a me propose des correction de mon code pour que je puisse avance un peu
