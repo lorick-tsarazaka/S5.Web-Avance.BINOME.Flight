@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Disponibilite;
 use Bungalows\ReglesDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -71,6 +72,14 @@ Flight::route('POST /devis', function (): void {
         $capacite === false ? null : (int) $capacite
     );
 
+    if ($erreurs === [] && !(new Disponibilite($db))->estDisponible(
+        $saisie['id_bungalow'],
+        $saisie['arrivee'],
+        $saisie['depart']
+    )) {
+        $erreurs[] = 'Le bungalow n’est pas disponible pour ces dates.';
+    }
+
     page([
         'saisie' => $saisie,
         'resultat' => [
@@ -81,7 +90,7 @@ Flight::route('POST /devis', function (): void {
         ],
         'message' => $erreurs
             ? ['type' => 'erreur', 'texte' => 'Demande refusée.']
-            : ['type' => 'ok', 'texte' => 'Demande valide.'],
+            : ['type' => 'ok', 'texte' => 'Demande acceptable.'],
     ]);
 });
 
